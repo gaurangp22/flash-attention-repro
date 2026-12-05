@@ -554,7 +554,8 @@ order: exact tile maxima.**
 
 - **Results.**
   - (a), (b) and (c) hold exactly as stated. At σ=10, $B_c=16$, random order is 20× more
-    accurate than sorted, for the same keys and the same arithmetic.
+    accurate than sorted, for the same keys and the same arithmetic. This is the error of the
+    fp32 output *before* it is rounded to the input type (see the practical caveat below).
   - (d) holds in sweep C: without P̃ rounding the errors fall to 3–8e-7, and the
     ascending/descending tie disappears.
   - The same mechanism explains E1's unpredicted fall in error with $T_c$. More tiles means
@@ -565,10 +566,24 @@ order: exact tile maxima.**
   untested guess is that the effect depends on where the P̃ values fall within their binade
   (the range between two powers of two).
 
-**Practical relevance.** Production kernels visit keys in natural order, which for a trained
-model is neither sorted nor random. So E5 does not suggest a trick. It explains why the
-tiled kernel's internal error, before the output is rounded, falls further below the
-rounding floor the more peaked the attention is.
+**Practical relevance: small, and I want to be explicit about it.** Real kernels round
+the output $O$ to fp16/bf16. That rounding adds an error (≈2e-4 in fp16) far larger than the
+internal error E5 acts on (2e-6 to 1e-4). After rounding, the 20× advantage shrinks a lot
+(sweep E, median over seeds):
+
+| inputs | σ | $B_c$ | random / ascending, before rounding $O$ | after rounding $O$ |
+|---|---|---|---|---|
+| fp16 | 3 | 16 | 0.14 | 0.89 |
+| fp16 | 10 | 16 | 0.05 | 0.96 |
+| bf16 | 3 | 16 | 0.14 | 0.91 |
+| bf16 | 10 | 16 | 0.04 | 0.97 |
+
+So in a kernel that returns fp16/bf16, tile membership changes the final error by only
+3–11%. E5 matters only where the fp32 result is used directly. One example is the stored
+log-sum-exp $L$, which is kept in fp32 and feeds the backward pass. Another is a fused
+consumer of $O$ that reads it before rounding. I did not test either case. Production
+kernels also visit keys in natural order, which is neither sorted nor random. E5 is best
+read as an explanation of a mechanism, not as an effect a practitioner needs to act on.
 
 ### 6.5 Related work on FlashAttention numerics, and what is and is not new here
 
@@ -609,10 +624,13 @@ entry is below 1.
   not find in the papers I read is the quantification:
   - error depends on tile membership, not visiting order;
   - the effect grows to 20× with peakedness and tile count, and disappears with a single
-    tile.
+    tile;
+  - but after the output is rounded to fp16/bf16 it is only 3–11% (§6.4).
+
+  That last point limits its practical weight considerably.
 - **Tension.** Their fix (all P̃ < 1) would remove the exact entries that E5 finds help
-  accuracy. Whether it measurably costs forward accuracy is an open question I did not
-  test.
+  accuracy. Given the post-rounding numbers in §6.4, I would expect the cost to the final
+  fp16/bf16 output to be at most a few percent. That is an expectation, not a measurement.
 
 **Classical results.** Recursive summation is most accurate in increasing order (Higham
 2002), and swamping in low precision is well known. E2 and E4 apply these known facts to
@@ -620,8 +638,12 @@ the online-softmax recurrence. They are not new numerical analysis.
 
 **Net claim.** I make no claim of a new algorithm. The extension contributes three things:
 - a controlled measurement of where FlashAttention's floating-point error comes from;
-- one alternative explanation of a reported effect (summation length, not rescaling count);
-- a quantified tile-membership effect related to, but distinct from, Qiu and Yao's.
+- one alternative explanation of a reported effect (summation length, not rescaling count).
+  This evidence comes from *emulated* low-precision accumulators, a configuration that
+  production kernels do not use. It also bears on Golden et al. only if their emulation
+  stored statistics in low precision, which their text does not say;
+- a quantified tile-membership effect related to, but distinct from, Qiu and Yao's. It is
+  large internally but small after output rounding.
 
 My search was short, not a systematic review.
 
@@ -740,7 +762,7 @@ the summation-order effect and the exact-tile-maximum effect. The second is a pr
 | 9b | E2: with fp16/bf16 statistics, error grows with $T_c$; bf16 swamps (P1, P2) | extension | exp4 A/B, T7 | **Supported**, with an unpredicted σ-dependence |
 | 9c | E3: per-step normalisation as printed in Alg. 1 overflows in fp16 like deferred (P4) | extension | exp4 D | **Observed**; P4 half refuted |
 | 9d | E4: ascending key order is most accurate with low-precision statistics; summation-order mechanism | extension | exp4 C | **Observed**; P3 refuted; mechanism is a post-hoc explanation |
-| 9e | E5: with fp32 statistics, error depends on tile membership via exact tile maxima | extension | exp4 C/E | **Supported** by post-hoc predictions (a)–(d) on new data; σ=0.5 reversal unexplained |
+| 9e | E5: with fp32 statistics, error depends on tile membership via exact tile maxima | extension | exp4 C/E | **Supported** by post-hoc predictions (a)–(d) on new data; σ=0.5 reversal unexplained; effect shrinks from up to 20× to 3–11% once $O$ is rounded to fp16/bf16 |
 | 10 | The same precision effects occur in production kernels / real models | — | none | **Not tested** |
 
 ## References
