@@ -1,0 +1,58 @@
+bwd sweep 32 32 4 1 11.351807594299316
+bwd sweep 64 32 4 1 9.475071907043457
+bwd sweep 32 64 4 1 11.991040229797363
+bwd sweep 64 64 4 1 9.379839897155762
+bwd sweep 64 64 8 1 20.773887634277344
+bwd sweep 64 64 4 2 11.263999938964844
+bwd sweep 128 64 8 1 16.80793571472168
+bwd sweep 64 128 8 1 19.04332733154297
+bwd sweep 128 128 8 1 13.622271537780762
+.venv\Lib\site-packages\torch\autograd\graph.py:869: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\cuda\CublasHandlePool.cpp:335.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+1024 False standard_fp16 {'N': 1024, 'causal': False, 'method': 'standard_fp16', 'peak_extra_MiB': 82.25, 'exceeds_device_memory': False, 'median_ms': 5.38, 'min_ms': 2.42, 'max_ms': 15.87, 'TFLOPs_useful': 1.2}
+1024 False triton_fused {'N': 1024, 'causal': False, 'method': 'triton_fused', 'peak_extra_MiB': 1.06, 'exceeds_device_memory': False, 'median_ms': 1.69, 'min_ms': 1.54, 'max_ms': 1.92, 'TFLOPs_useful': 3.82}
+1024 False sdpa_efficient {'N': 1024, 'causal': False, 'method': 'sdpa_efficient', 'peak_extra_MiB': 4.06, 'exceeds_device_memory': False, 'median_ms': 1.96, 'min_ms': 1.7, 'max_ms': 2.9, 'TFLOPs_useful': 3.29}
+1024 False speedup triton_fused 3.19
+1024 False speedup sdpa_efficient 1.85
+1024 False triton fwd 0.36 bwd 1.02 ratio 2.81
+2048 False standard_fp16 {'N': 2048, 'causal': False, 'method': 'standard_fp16', 'peak_extra_MiB': 260.0, 'exceeds_device_memory': False, 'median_ms': 7.95, 'min_ms': 7.89, 'max_ms': 8.62, 'TFLOPs_useful': 3.24}
+2048 False triton_fused {'N': 2048, 'causal': False, 'method': 'triton_fused', 'peak_extra_MiB': 2.12, 'exceeds_device_memory': False, 'median_ms': 3.53, 'min_ms': 3.49, 'max_ms': 3.57, 'TFLOPs_useful': 7.29}
+2048 False sdpa_efficient {'N': 2048, 'causal': False, 'method': 'sdpa_efficient', 'peak_extra_MiB': 8.13, 'exceeds_device_memory': False, 'median_ms': 4.36, 'min_ms': 4.33, 'max_ms': 4.39, 'TFLOPs_useful': 5.91}
+2048 False speedup triton_fused 2.26
+2048 False speedup sdpa_efficient 1.83
+2048 False triton fwd 0.93 bwd 2.77 ratio 2.98
+4096 False standard_fp16 {'N': 4096, 'causal': False, 'method': 'standard_fp16', 'peak_extra_MiB': 1032.0, 'exceeds_device_memory': False, 'median_ms': 30.56, 'min_ms': 30.47, 'max_ms': 30.64, 'TFLOPs_useful': 3.37}
+4096 False triton_fused {'N': 4096, 'causal': False, 'method': 'triton_fused', 'peak_extra_MiB': 4.25, 'exceeds_device_memory': False, 'median_ms': 12.11, 'min_ms': 12.05, 'max_ms': 12.12, 'TFLOPs_useful': 8.51}
+4096 False sdpa_efficient {'N': 4096, 'causal': False, 'method': 'sdpa_efficient', 'peak_extra_MiB': 16.26, 'exceeds_device_memory': False, 'median_ms': 16.36, 'min_ms': 16.28, 'max_ms': 16.71, 'TFLOPs_useful': 6.3}
+4096 False speedup triton_fused 2.53
+4096 False speedup sdpa_efficient 1.87
+4096 False triton fwd 2.85 bwd 9.58 ratio 3.36
+8192 False standard_fp16 {'N': 8192, 'causal': False, 'method': 'standard_fp16', 'peak_extra_MiB': 4112.0, 'exceeds_device_memory': True}
+8192 False triton_fused {'N': 8192, 'causal': False, 'method': 'triton_fused', 'peak_extra_MiB': 8.5, 'exceeds_device_memory': False, 'median_ms': 47.9, 'min_ms': 47.64, 'max_ms': 48.48, 'TFLOPs_useful': 8.61}
+8192 False sdpa_efficient {'N': 8192, 'causal': False, 'method': 'sdpa_efficient', 'peak_extra_MiB': 32.52, 'exceeds_device_memory': False, 'median_ms': 64.97, 'min_ms': 64.62, 'max_ms': 65.24, 'TFLOPs_useful': 6.35}
+8192 False triton fwd 10.83 bwd 37.58 ratio 3.47
+16384 False standard_fp16 {'N': 16384, 'causal': False, 'method': 'standard_fp16', 'peak_extra_MiB': 'OOM', 'exceeds_device_memory': False}
+16384 False triton_fused {'N': 16384, 'causal': False, 'method': 'triton_fused', 'peak_extra_MiB': 65.0, 'exceeds_device_memory': False, 'median_ms': 191.21, 'min_ms': 189.05, 'max_ms': 194.54, 'TFLOPs_useful': 8.63}
+16384 False sdpa_efficient {'N': 16384, 'causal': False, 'method': 'sdpa_efficient', 'peak_extra_MiB': 65.03, 'exceeds_device_memory': False, 'median_ms': 264.37, 'min_ms': 263.03, 'max_ms': 265.38, 'TFLOPs_useful': 6.24}
+16384 False triton fwd 43.24 bwd 151.35 ratio 3.5
+2048 True standard_fp16 {'N': 2048, 'causal': True, 'method': 'standard_fp16', 'peak_extra_MiB': 264.0, 'exceeds_device_memory': False, 'median_ms': 11.63, 'min_ms': 11.61, 'max_ms': 12.7, 'TFLOPs_useful': 1.11}
+2048 True triton_fused {'N': 2048, 'causal': True, 'method': 'triton_fused', 'peak_extra_MiB': 2.12, 'exceeds_device_memory': False, 'median_ms': 3.03, 'min_ms': 2.55, 'max_ms': 9.53, 'TFLOPs_useful': 4.26}
+2048 True sdpa_efficient {'N': 2048, 'causal': True, 'method': 'sdpa_efficient', 'peak_extra_MiB': 8.13, 'exceeds_device_memory': False, 'median_ms': 3.2, 'min_ms': 2.99, 'max_ms': 3.58, 'TFLOPs_useful': 4.02}
+2048 True speedup triton_fused 3.84
+2048 True speedup sdpa_efficient 3.63
+2048 True triton fwd 0.74 bwd 5.01 ratio 6.79
+4096 True standard_fp16 {'N': 4096, 'causal': True, 'method': 'standard_fp16', 'peak_extra_MiB': 1048.0, 'exceeds_device_memory': False, 'median_ms': 45.55, 'min_ms': 45.5, 'max_ms': 45.92, 'TFLOPs_useful': 1.13}
+4096 True triton_fused {'N': 4096, 'causal': True, 'method': 'triton_fused', 'peak_extra_MiB': 4.25, 'exceeds_device_memory': False, 'median_ms': 6.82, 'min_ms': 6.68, 'max_ms': 6.92, 'TFLOPs_useful': 7.56}
+4096 True sdpa_efficient {'N': 4096, 'causal': True, 'method': 'sdpa_efficient', 'peak_extra_MiB': 16.26, 'exceeds_device_memory': False, 'median_ms': 9.4, 'min_ms': 9.21, 'max_ms': 9.59, 'TFLOPs_useful': 5.48}
+4096 True speedup triton_fused 6.7
+4096 True speedup sdpa_efficient 4.85
+4096 True triton fwd 1.77 bwd 5.74 ratio 3.25
+8192 True standard_fp16 {'N': 8192, 'causal': True, 'method': 'standard_fp16', 'peak_extra_MiB': 4176.0, 'exceeds_device_memory': True}
+8192 True triton_fused {'N': 8192, 'causal': True, 'method': 'triton_fused', 'peak_extra_MiB': 8.5, 'exceeds_device_memory': False, 'median_ms': 25.26, 'min_ms': 24.75, 'max_ms': 26.13, 'TFLOPs_useful': 8.16}
+8192 True sdpa_efficient {'N': 8192, 'causal': True, 'method': 'sdpa_efficient', 'peak_extra_MiB': 32.52, 'exceeds_device_memory': False, 'median_ms': 35.24, 'min_ms': 34.67, 'max_ms': 37.28, 'TFLOPs_useful': 5.85}
+8192 True triton fwd 5.71 bwd 21.64 ratio 3.79
+16384 True standard_fp16 {'N': 16384, 'causal': True, 'method': 'standard_fp16', 'peak_extra_MiB': 'OOM', 'exceeds_device_memory': False}
+16384 True triton_fused {'N': 16384, 'causal': True, 'method': 'triton_fused', 'peak_extra_MiB': 65.0, 'exceeds_device_memory': False, 'median_ms': 99.66, 'min_ms': 98.26, 'max_ms': 100.69, 'TFLOPs_useful': 8.27}
+16384 True sdpa_efficient {'N': 16384, 'causal': True, 'method': 'sdpa_efficient', 'peak_extra_MiB': 65.03, 'exceeds_device_memory': False, 'median_ms': 140.42, 'min_ms': 139.07, 'max_ms': 141.55, 'TFLOPs_useful': 5.87}
+16384 True triton fwd 22.36 bwd 77.85 ratio 3.48
+wrote results\exp5_training_step.json

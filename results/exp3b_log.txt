@@ -1,0 +1,16 @@
+2048 standard_fp16 2.873 2.861 3.178
+2048 triton_fused 0.779 0.703 1.08
+2048 sdpa_efficient 0.918 0.805 1.167
+2048 speedup triton_fused 3.68
+2048 speedup sdpa_efficient 3.12
+4096 standard_fp16 11.979 11.88 12.033
+4096 triton_fused 2.747 2.716 2.768
+4096 sdpa_efficient 3.222 3.206 3.27
+4096 speedup triton_fused 4.33
+4096 speedup sdpa_efficient 3.72
+8192 standard_fp16 46.782 46.597 46.855
+8192 triton_fused 10.378 10.335 10.445
+8192 sdpa_efficient 12.409 12.353 12.452
+8192 speedup triton_fused 4.49
+8192 speedup sdpa_efficient 3.77
+wrote results\exp3b_interleaved_timing.json

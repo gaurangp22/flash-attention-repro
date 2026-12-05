@@ -1,0 +1,89 @@
+[A] sigma=1.0 N=256 done  (00:12:17)
+[A] sigma=1.0 N=512 done  (00:12:27)
+[A] sigma=1.0 N=1024 done  (00:12:44)
+[A] sigma=1.0 N=2048 done  (00:12:50)
+[A] sigma=1.0 N=4096 done  (00:12:59)
+[A] sigma=1.0 N=8192 done  (00:14:39)
+[A] sigma=1.0 N=16384 done  (00:16:41)
+[A] sigma=1.0 N=32768 done  (00:19:49)
+[A] sigma=1.0 N=65536 done  (00:26:25)
+[A] sigma=1.0 N=131072 done  (00:41:45)
+[A] sigma=3.0 N=256 done  (00:41:46)
+[A] sigma=3.0 N=512 done  (00:41:49)
+[A] sigma=3.0 N=1024 done  (00:41:53)
+[A] sigma=3.0 N=2048 done  (00:42:04)
+[A] sigma=3.0 N=4096 done  (00:42:23)
+[A] sigma=3.0 N=8192 done  (00:58:53)
+[A] sigma=3.0 N=16384 done  (01:03:25)
+[A] sigma=3.0 N=32768 done  (01:05:59)
+[A] sigma=3.0 N=65536 done  (01:10:42)
+[A] sigma=3.0 N=131072 done  (01:25:37)
+[A] sigma=10.0 N=256 done  (01:25:44)
+[A] sigma=10.0 N=512 done  (01:25:48)
+[A] sigma=10.0 N=1024 done  (01:25:54)
+[A] sigma=10.0 N=2048 done  (01:26:09)
+[A] sigma=10.0 N=4096 done  (01:26:24)
+[A] sigma=10.0 N=8192 done  (01:27:00)
+[A] sigma=10.0 N=16384 done  (01:28:21)
+[A] sigma=10.0 N=32768 done  (01:31:46)
+[A] sigma=10.0 N=65536 done  (01:43:11)
+[A] sigma=10.0 N=131072 done  (01:53:51)
+[B] sigma=1.0 seed=0 done (01:54:38)
+[B] sigma=1.0 seed=1 done (01:55:25)
+[B] sigma=1.0 seed=2 done (01:56:12)
+[B] sigma=1.0 seed=3 done (01:57:06)
+[B] sigma=1.0 seed=4 done (01:58:24)
+[B] sigma=3.0 seed=0 done (01:59:37)
+[B] sigma=3.0 seed=1 done (02:00:50)
+[B] sigma=3.0 seed=2 done (02:02:01)
+[B] sigma=3.0 seed=3 done (02:04:05)
+[B] sigma=3.0 seed=4 done (02:05:09)
+[B] sigma=10.0 seed=0 done (02:06:06)
+[B] sigma=10.0 seed=1 done (02:07:02)
+[B] sigma=10.0 seed=2 done (02:07:51)
+[B] sigma=10.0 seed=3 done (02:08:38)
+[B] sigma=10.0 seed=4 done (02:09:23)
+[C] sigma=0.5 N=4096 seed=0 done (02:09:34)
+[C] sigma=0.5 N=4096 seed=1 done (02:09:44)
+[C] sigma=0.5 N=4096 seed=2 done (02:09:54)
+[C] sigma=0.5 N=4096 seed=3 done (02:10:05)
+[C] sigma=0.5 N=4096 seed=4 done (02:10:14)
+[C] sigma=0.5 N=16384 seed=0 done (02:10:53)
+[C] sigma=0.5 N=16384 seed=1 done (02:11:41)
+[C] sigma=0.5 N=16384 seed=2 done (02:13:29)
+[C] sigma=0.5 N=16384 seed=3 done (02:15:31)
+[C] sigma=0.5 N=16384 seed=4 done (02:17:36)
+[C] sigma=3.0 N=4096 seed=0 done (02:17:52)
+[C] sigma=3.0 N=4096 seed=1 done (02:18:36)
+[C] sigma=3.0 N=4096 seed=2 done (02:18:55)
+[C] sigma=3.0 N=4096 seed=3 done (02:19:12)
+[C] sigma=3.0 N=4096 seed=4 done (02:20:01)
+[C] sigma=3.0 N=16384 seed=0 done (02:21:35)
+[C] sigma=3.0 N=16384 seed=1 done (02:23:13)
+[C] sigma=3.0 N=16384 seed=2 done (02:24:37)
+[C] sigma=3.0 N=16384 seed=3 done (02:26:00)
+[C] sigma=3.0 N=16384 seed=4 done (02:27:18)
+[D] N=4096 done
+[D] N=16384 done
+[D] N=65536 done
+[E] sigma=0.5 seed=0 done
+[E] sigma=0.5 seed=1 done
+[E] sigma=0.5 seed=2 done
+[E] sigma=0.5 seed=3 done
+[E] sigma=0.5 seed=4 done
+[E] sigma=1.0 seed=0 done
+[E] sigma=1.0 seed=1 done
+[E] sigma=1.0 seed=2 done
+[E] sigma=1.0 seed=3 done
+[E] sigma=1.0 seed=4 done
+[E] sigma=3.0 seed=0 done
+[E] sigma=3.0 seed=1 done
+[E] sigma=3.0 seed=2 done
+[E] sigma=3.0 seed=3 done
+[E] sigma=3.0 seed=4 done
+[E] sigma=10.0 seed=0 done
+[E] sigma=10.0 seed=1 done
+[E] sigma=10.0 seed=2 done
+[E] sigma=10.0 seed=3 done
+[E] sigma=10.0 seed=4 done
+wrote results\exp4_precision.json

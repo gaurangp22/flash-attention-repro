@@ -1,0 +1,124 @@
+experiments\exp3_gpu_benchmark.py:68: UserWarning: Memory efficient kernel not used because: (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\native\transformers\cuda\sdp_utils.cpp:986.)
+  F.scaled_dot_product_attention(q, q, q)
+experiments\exp3_gpu_benchmark.py:68: UserWarning: Memory Efficient attention has been runtime disabled. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen/native/transformers/sdp_utils_cpp.h:552.)
+  F.scaled_dot_product_attention(q, q, q)
+experiments\exp3_gpu_benchmark.py:68: UserWarning: Flash attention kernel not used because: (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\native\transformers\cuda\sdp_utils.cpp:988.)
+  F.scaled_dot_product_attention(q, q, q)
+experiments\exp3_gpu_benchmark.py:68: UserWarning: Torch was not compiled with flash attention. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\native\transformers\cuda\sdp_utils.cpp:797.)
+  F.scaled_dot_product_attention(q, q, q)
+experiments\exp3_gpu_benchmark.py:68: UserWarning: cuDNN attention kernel not used because: (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\native\transformers\cuda\sdp_utils.cpp:990.)
+  F.scaled_dot_product_attention(q, q, q)
+experiments\exp3_gpu_benchmark.py:68: UserWarning: cuDNN attention has been runtime disabled. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\native\transformers\cuda\sdp_utils.cpp:706.)
+  F.scaled_dot_product_attention(q, q, q)
+{'dram_copy_GBps': 179.12128851561417, 'gemm_float16_TFLOPs': 15.073869139746805, 'gemm_float32_TFLOPs': 4.119635678375486, 'ridge_point_flops_per_byte_fp16': 84.15453721143147}
+sdpa_flash unavailable: RuntimeError: No available kernel. Aborting execution.
+512 standard_fp16 8.5 0.656
+512 tiled_pytorch_fp16in_fp32acc 13.06640625 7.776
+512 triton_fused 0.515625 0.263
+512 sdpa_efficient 0.5 0.335
+512 sdpa_math 22.00439453125 1.255
+1024 standard_fp16 33.0 0.904
+1024 tiled_pytorch_fp16in_fp32acc 26.1328125 24.947
+1024 triton_fused 1.03125 1.245
+1024 sdpa_efficient 1.0 1.396
+1024 sdpa_math 80.00830078125 9.933
+2048 standard_fp16 130.0 4.192
+2048 tiled_pytorch_fp16in_fp32acc 52.265625 188.234
+2048 triton_fused 2.0625 3.986
+2048 sdpa_efficient 2.0 3.813
+2048 sdpa_math 304.01611328125 9.599
+4096 standard_fp16 516.0 12.145
+4096 tiled_pytorch_fp16in_fp32acc 104.53125 321.771
+4096 triton_fused 4.125 4.921
+4096 sdpa_efficient 4.0 4.424
+4096 sdpa_math 1184.03173828125 34.711
+8192 standard_fp16 2056.0 47.056
+8192 tiled_pytorch_fp16in_fp32acc 209.0625 247.76
+8192 triton_fused 8.25 10.552
+8192 sdpa_efficient 8.0 12.485
+8192 sdpa_math 4672.06298828125 668.901
+16384 standard_fp16 8208.0 2489.817
+16384 tiled_pytorch_fp16in_fp32acc 418.125 1537.014
+16384 triton_fused 16.5 41.208
+16384 sdpa_efficient 16.0 50.156
+16384 sdpa_math OOM OOM
+32768 standard_fp16 OOM OOM
+32768 triton_fused 33.0 163.902
+32768 sdpa_efficient 32.0 206.502
+32768 sdpa_math OOM OOM
+1024 standard_fp16 33.0 9.141
+1024 tiled_pytorch_fp16in_fp32acc 26.134765625 107.33
+1024 triton_fused 1.03125 0.871
+1024 sdpa_efficient 1.0 1.276
+1024 sdpa_math 84.00830078125 12.567
+4096 standard_fp16 528.0 19.979
+4096 tiled_pytorch_fp16in_fp32acc 104.533203125 398.06
+4096 triton_fused 4.125 3.85
+4096 sdpa_efficient 4.0 3.937
+4096 sdpa_math 1248.03173828125 44.508
+16384 standard_fp16 OOM OOM
+16384 tiled_pytorch_fp16in_fp32acc 418.126953125 1692.953
+16384 triton_fused 16.5 21.958
+16384 sdpa_efficient 16.0 26.242
+16384 sdpa_math OOM OOM
+train 512 standard_autograd_fp32 45.125
+train 512 tiled_recompute_fp32 31.03515625
+train 1024 standard_autograd_fp32 138.0
+train 1024 tiled_recompute_fp32 62.0703125
+train 2048 standard_autograd_fp32 532.0
+train 2048 tiled_recompute_fp32 124.140625
+train 4096 standard_autograd_fp32 2088.0
+train 4096 tiled_recompute_fp32 248.28125
+train 8192 standard_autograd_fp32 8272.0
+train 8192 tiled_recompute_fp32 496.5625
+{'N': 4096, 'BLOCK_M': 16, 'BLOCK_N': 16, 'num_warps': 4, 'shared_bytes': 6656, 'n_regs': 56, 'n_spills': 0, 'median_ms': 7.478271961212158, 'TFLOPs': 4.594609362458999}
+{'N': 4096, 'BLOCK_M': 16, 'BLOCK_N': 16, 'num_warps': 8, 'shared_bytes': 6656, 'n_regs': 55, 'n_spills': 0, 'median_ms': 14.656512260437012, 'TFLOPs': 2.344332523143913}
+{'N': 4096, 'BLOCK_M': 16, 'BLOCK_N': 32, 'num_warps': 4, 'shared_bytes': 11264, 'n_regs': 64, 'n_spills': 0, 'median_ms': 4.604928016662598, 'TFLOPs': 7.461514760637252}
+{'N': 4096, 'BLOCK_M': 16, 'BLOCK_N': 32, 'num_warps': 8, 'shared_bytes': 11264, 'n_regs': 57, 'n_spills': 0, 'median_ms': 8.124320030212402, 'TFLOPs': 4.2292448155937175}
+{'N': 4096, 'BLOCK_M': 16, 'BLOCK_N': 64, 'num_warps': 4, 'shared_bytes': 20480, 'n_regs': 70, 'n_spills': 0, 'median_ms': 4.124639987945557, 'TFLOPs': 8.330360581388403}
+{'N': 4096, 'BLOCK_M': 16, 'BLOCK_N': 64, 'num_warps': 8, 'shared_bytes': 20480, 'n_regs': 56, 'n_spills': 0, 'median_ms': 5.101568222045898, 'TFLOPs': 6.735132585215258}
+{'N': 4096, 'BLOCK_M': 16, 'BLOCK_N': 128, 'num_warps': 4, 'shared_bytes': 38912, 'n_regs': 112, 'n_spills': 0, 'median_ms': 4.802559852600098, 'TFLOPs': 7.154463332590784}
+{'N': 4096, 'BLOCK_M': 16, 'BLOCK_N': 128, 'num_warps': 8, 'shared_bytes': 38912, 'n_regs': 64, 'n_spills': 0, 'median_ms': 4.915200233459473, 'TFLOPs': 6.990506334635431}
+{'N': 4096, 'BLOCK_M': 16, 'BLOCK_N': 256, 'num_warps': 4, 'shared_bytes': 75776, 'n_regs': 160, 'n_spills': 0, 'median_ms': 6.584320068359375, 'TFLOPs': 5.218418608341054}
+{'N': 4096, 'BLOCK_M': 16, 'BLOCK_N': 256, 'num_warps': 8, 'shared_bytes': 75776, 'n_regs': 96, 'n_spills': 0, 'median_ms': 6.350848197937012, 'TFLOPs': 5.4102597475344005}
+{'N': 4096, 'BLOCK_M': 32, 'BLOCK_N': 16, 'num_warps': 4, 'shared_bytes': 9216, 'n_regs': 72, 'n_spills': 0, 'median_ms': 5.822336196899414, 'TFLOPs': 5.901366256778111}
+{'N': 4096, 'BLOCK_M': 32, 'BLOCK_N': 16, 'num_warps': 8, 'shared_bytes': 9216, 'n_regs': 64, 'n_spills': 0, 'median_ms': 11.2424955368042, 'TFLOPs': 3.056237670321293}
+{'N': 4096, 'BLOCK_M': 32, 'BLOCK_N': 32, 'num_warps': 4, 'shared_bytes': 14336, 'n_regs': 80, 'n_spills': 0, 'median_ms': 3.5768320560455322, 'TFLOPs': 9.606192806823415}
+{'N': 4096, 'BLOCK_M': 32, 'BLOCK_N': 32, 'num_warps': 8, 'shared_bytes': 14336, 'n_regs': 74, 'n_spills': 0, 'median_ms': 6.544384002685547, 'TFLOPs': 5.250263180446039}
+{'N': 4096, 'BLOCK_M': 32, 'BLOCK_N': 64, 'num_warps': 4, 'shared_bytes': 24576, 'n_regs': 96, 'n_spills': 0, 'median_ms': 3.13753604888916, 'TFLOPs': 10.951185207948452}
+{'N': 4096, 'BLOCK_M': 32, 'BLOCK_N': 64, 'num_warps': 8, 'shared_bytes': 24576, 'n_regs': 64, 'n_spills': 0, 'median_ms': 3.9331839084625244, 'TFLOPs': 8.735858573526802}
+{'N': 4096, 'BLOCK_M': 32, 'BLOCK_N': 128, 'num_warps': 4, 'shared_bytes': 45056, 'n_regs': 128, 'n_spills': 0, 'median_ms': 3.8113279342651367, 'TFLOPs': 9.015161896486063}
+{'N': 4096, 'BLOCK_M': 32, 'BLOCK_N': 128, 'num_warps': 8, 'shared_bytes': 45056, 'n_regs': 80, 'n_spills': 0, 'median_ms': 3.6002559661865234, 'TFLOPs': 9.543693195902025}
+{'N': 4096, 'BLOCK_M': 32, 'BLOCK_N': 256, 'num_warps': 4, 'shared_bytes': 86016, 'n_regs': 194, 'n_spills': 0, 'median_ms': 4.641632080078125, 'TFLOPs': 7.402512257589722}
+{'N': 4096, 'BLOCK_M': 32, 'BLOCK_N': 256, 'num_warps': 8, 'shared_bytes': 86016, 'n_regs': 128, 'n_spills': 0, 'median_ms': 4.754432201385498, 'TFLOPs': 7.226885758931879}
+{'N': 4096, 'BLOCK_M': 64, 'BLOCK_N': 16, 'num_warps': 4, 'shared_bytes': 12288, 'n_regs': 96, 'n_spills': 0, 'median_ms': 2.8415679931640625, 'TFLOPs': 12.091823405478578}
+{'N': 4096, 'BLOCK_M': 64, 'BLOCK_N': 16, 'num_warps': 8, 'shared_bytes': 12288, 'n_regs': 95, 'n_spills': 0, 'median_ms': 5.950143814086914, 'TFLOPs': 5.774606369455074}
+{'N': 4096, 'BLOCK_M': 64, 'BLOCK_N': 32, 'num_warps': 4, 'shared_bytes': 16384, 'n_regs': 122, 'n_spills': 0, 'median_ms': 2.701215982437134, 'TFLOPs': 12.720100351619946}
+{'N': 4096, 'BLOCK_M': 64, 'BLOCK_N': 32, 'num_warps': 8, 'shared_bytes': 16384, 'n_regs': 120, 'n_spills': 0, 'median_ms': 5.2672319412231445, 'TFLOPs': 6.523300806081659}
+{'N': 4096, 'BLOCK_M': 64, 'BLOCK_N': 64, 'num_warps': 4, 'shared_bytes': 24576, 'n_regs': 167, 'n_spills': 0, 'median_ms': 2.7544960975646973, 'TFLOPs': 12.474055925647564}
+{'N': 4096, 'BLOCK_M': 64, 'BLOCK_N': 64, 'num_warps': 8, 'shared_bytes': 24576, 'n_regs': 158, 'n_spills': 0, 'median_ms': 5.825183868408203, 'TFLOPs': 5.8984813431115235}
+{'N': 4096, 'BLOCK_M': 64, 'BLOCK_N': 128, 'num_warps': 4, 'shared_bytes': 40960, 'n_regs': 255, 'n_spills': 0, 'median_ms': 2.776832103729248, 'TFLOPs': 12.373718354039243}
+{'N': 4096, 'BLOCK_M': 64, 'BLOCK_N': 128, 'num_warps': 8, 'shared_bytes': 40960, 'n_regs': 250, 'n_spills': 0, 'median_ms': 5.558271884918213, 'TFLOPs': 6.181730415388916}
+{'N': 4096, 'BLOCK_M': 64, 'BLOCK_N': 256, 'num_warps': 4, 'shared_bytes': 73728, 'n_regs': 255, 'n_spills': 60, 'median_ms': 4.192224025726318, 'TFLOPs': 8.196064465339981}
+{'N': 4096, 'BLOCK_M': 64, 'BLOCK_N': 256, 'num_warps': 8, 'shared_bytes': 73728, 'n_regs': 255, 'n_spills': 48, 'median_ms': 6.245376110076904, 'TFLOPs': 5.501628366714475}
+{'N': 4096, 'BLOCK_M': 128, 'BLOCK_N': 16, 'num_warps': 4, 'shared_bytes': 20480, 'n_regs': 168, 'n_spills': 0, 'median_ms': 2.9030399322509766, 'TFLOPs': 11.835778759459895}
+{'N': 4096, 'BLOCK_M': 128, 'BLOCK_N': 16, 'num_warps': 8, 'shared_bytes': 20480, 'n_regs': 96, 'n_spills': 0, 'median_ms': 3.051392078399658, 'TFLOPs': 11.260348550822878}
+{'N': 4096, 'BLOCK_M': 128, 'BLOCK_N': 32, 'num_warps': 4, 'shared_bytes': 24576, 'n_regs': 246, 'n_spills': 0, 'median_ms': 2.9892160892486572, 'TFLOPs': 11.494564910038457}
+{'N': 4096, 'BLOCK_M': 128, 'BLOCK_N': 32, 'num_warps': 8, 'shared_bytes': 24576, 'n_regs': 120, 'n_spills': 0, 'median_ms': 2.767807960510254, 'TFLOPs': 12.414061545536445}
+{'N': 4096, 'BLOCK_M': 128, 'BLOCK_N': 64, 'num_warps': 4, 'shared_bytes': 32768, 'n_regs': 255, 'n_spills': 0, 'median_ms': 3.189471960067749, 'TFLOPs': 10.772861087410266}
+{'N': 4096, 'BLOCK_M': 128, 'BLOCK_N': 64, 'num_warps': 8, 'shared_bytes': 32768, 'n_regs': 160, 'n_spills': 0, 'median_ms': 3.121151924133301, 'TFLOPs': 11.008672183601318}
+{'N': 4096, 'BLOCK_M': 128, 'BLOCK_N': 128, 'num_warps': 4, 'shared_bytes': 49152, 'n_regs': 255, 'n_spills': 64, 'median_ms': 3.235840082168579, 'TFLOPs': 10.618490869602235}
+{'N': 4096, 'BLOCK_M': 128, 'BLOCK_N': 128, 'num_warps': 8, 'shared_bytes': 49152, 'n_regs': 255, 'n_spills': 0, 'median_ms': 2.885632038116455, 'TFLOPs': 11.907179402689092}
+{'N': 4096, 'BLOCK_M': 128, 'BLOCK_N': 256, 'num_warps': 4, 'shared_bytes': 81920, 'n_regs': 255, 'n_spills': 530, 'median_ms': 11.85484790802002, 'TFLOPs': 2.8983702392972086}
+{'N': 4096, 'BLOCK_M': 128, 'BLOCK_N': 256, 'num_warps': 8, 'shared_bytes': 81920, 'n_regs': 255, 'n_spills': 46, 'median_ms': 3.1914560794830322, 'TFLOPs': 10.76616362947591}
+{'N': 4096, 'BLOCK_M': 256, 'BLOCK_N': 16, 'num_warps': 4, 'shared_bytes': 36864, 'n_regs': 255, 'n_spills': 6, 'median_ms': 3.0812160968780518, 'TFLOPs': 11.151356246260674}
+{'N': 4096, 'BLOCK_M': 256, 'BLOCK_N': 16, 'num_warps': 8, 'shared_bytes': 36864, 'n_regs': 169, 'n_spills': 0, 'median_ms': 3.510175943374634, 'TFLOPs': 9.78860858324014}
+{'N': 4096, 'BLOCK_M': 256, 'BLOCK_N': 32, 'num_warps': 4, 'shared_bytes': 40960, 'n_regs': 255, 'n_spills': 6, 'median_ms': 3.0942399501800537, 'TFLOPs': 11.104419476582805}
+{'N': 4096, 'BLOCK_M': 256, 'BLOCK_N': 32, 'num_warps': 8, 'shared_bytes': 40960, 'n_regs': 240, 'n_spills': 0, 'median_ms': 3.287008047103882, 'TFLOPs': 10.453195695177468}
+{'N': 4096, 'BLOCK_M': 256, 'BLOCK_N': 64, 'num_warps': 4, 'shared_bytes': 49152, 'n_regs': 255, 'n_spills': 246, 'median_ms': 9.63379192352295, 'TFLOPs': 3.566585062326642}
+{'N': 4096, 'BLOCK_M': 256, 'BLOCK_N': 64, 'num_warps': 8, 'shared_bytes': 49152, 'n_regs': 255, 'n_spills': 0, 'median_ms': 3.3647360801696777, 'TFLOPs': 10.211718705220797}
+{'N': 4096, 'BLOCK_M': 256, 'BLOCK_N': 128, 'num_warps': 4, 'shared_bytes': 65536, 'n_regs': 40, 'n_spills': 2250, 'median_ms': 67.10243225097656, 'TFLOPs': 0.5120490750542049}
+{'N': 4096, 'BLOCK_M': 256, 'BLOCK_N': 128, 'num_warps': 8, 'shared_bytes': 65536, 'n_regs': 255, 'n_spills': 58, 'median_ms': 3.516416072845459, 'TFLOPs': 9.7712380037543}
+{'N': 4096, 'BLOCK_M': 256, 'BLOCK_N': 256, 'num_warps': 4, 'shared_bytes': 98304, 'n_regs': 40, 'n_spills': 3074, 'median_ms': 69.6975326538086, 'TFLOPs': 0.4929835685671496}
+{'N': 4096, 'BLOCK_M': 256, 'BLOCK_N': 256, 'num_warps': 8, 'shared_bytes': 98304, 'n_regs': 128, 'n_spills': 734, 'median_ms': 19.827423095703125, 'TFLOPs': 1.732940191075371}
+wrote results\exp3_gpu_benchmark.json
