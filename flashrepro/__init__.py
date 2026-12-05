@@ -8,7 +8,7 @@ tiled     : the tiled, online-softmax forward pass (Algorithm 1) and the
             precision for the numerical study.
 iosim     : an instrumented "HBM" that counts element reads/writes, used to check
             the IO-complexity analysis (Theorem 2) by executing the algorithms.
-triton_fa : a fused forward GPU kernel written in Triton (optional; needs triton).
+triton_fa : fused forward and recomputation-backward GPU kernels in Triton (optional; needs triton).
 """
 
 from .reference import standard_attention, reference_attention_fp64
