@@ -7,3 +7,4 @@ matplotlib
 scipy
 pytest
 markdown-it-py  # only for tools/build_pdf.py
+transformers  # only for experiments/exp6_gpt2_activations.py

@@ -1,0 +1,8 @@
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:   7%|6         | 10/148 [00:00<00:01, 88.12it/s]Loading weights:  13%|#2        | 19/148 [00:00<00:01, 83.66it/s]Loading weights:  22%|##2       | 33/148 [00:00<00:01, 105.09it/s]Loading weights:  30%|###       | 45/148 [00:00<00:00, 109.71it/s]Loading weights:  41%|####1     | 61/148 [00:00<00:00, 125.07it/s]Loading weights:  50%|#####     | 74/148 [00:00<00:00, 120.63it/s]Loading weights:  65%|######4   | 96/148 [00:00<00:00, 142.65it/s]Loading weights:  77%|#######7  | 114/148 [00:00<00:00, 152.06it/s]Loading weights:  88%|########7 | 130/148 [00:00<00:00, 146.51it/s]Loading weights:  98%|#########7| 145/148 [00:01<00:00, 57.73it/s] Loading weights: 100%|##########| 148/148 [00:01<00:00, 90.06it/s]
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (178297 > 1024). Running this sequence through the model will result in indexing errors
+docs_a done (09:43:24), capture check max rel err 6.8e-07
+docs_b done (09:44:23), capture check max rel err 6.8e-07
+code_a done (09:45:48), capture check max rel err 6.8e-07
+code_b done (09:47:03), capture check max rel err 6.8e-07
+tech_en done (09:48:12), capture check max rel err 6.9e-07
+wrote results\exp6_gpt2_activations.json

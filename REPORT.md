@@ -43,7 +43,12 @@ two mechanisms, which I then tested separately:
 1. a summation-order effect in the accumulators;
 2. exact representation of each tile's maximum when the probability tile is rounded.
 
-§6 gives the numbers.
+§6 gives the numbers. A follow-up on real activations from all 144 heads of GPT-2 small
+(§6.6) confirmed all four predictions written before it ran.
+- Fused attention with fp32 statistics was more accurate than naive attention on 100% of
+  heads.
+- The model's natural key order benefits from the "attention sink" at the first token.
+- Key-order effects shrink to a few percent once the output is rounded.
 
 ---
 
@@ -585,6 +590,70 @@ consumer of $O$ that reads it before rounding. I did not test either case. Produ
 kernels also visit keys in natural order, which is neither sorted nor random. E5 is best
 read as an explanation of a mechanism, not as an effect a practitioner needs to act on.
 
+### 6.6 Real activations: GPT-2 small (exp6)
+
+Everything above uses synthetic Gaussian inputs. Here the findings are re-tested on real
+attention.
+
+**Setup.**
+- **Model.** I captured $Q,K,V$ from all 144 heads (12 layers × 12 heads) of pretrained
+  GPT-2 small, run in fp32.
+- **Text.** Five 1024-token windows: Python documentation prose (2), Python source code (2),
+  and this project's README and derivations, which are technical English with LaTeX (1).
+  That gives 720 head instances.
+- **Capture check.** My float64 recomputation from the captured $Q,K,V$ matches GPT-2's
+  own attention output to $7\times10^{-7}$, which is fp32 round-off. So these are the real
+  attention inputs.
+- **Precision.** The captured activations are rounded to fp16/bf16. That approximates, but
+  is not identical to, running the whole model in fp16/bf16.
+- **Predictions R1–R4** were written in the script's docstring before the first run.
+
+**What real attention looks like.**
+
+| per-head statistic (rows ≥ 64) | 10th pct. | median | 90th pct. | max |
+|---|---|---|---|---|
+| std of scaled logits (exp4's σ) | 1.6 | 2.8 | 13.2 | 52 |
+| mean largest attention probability | 0.10 | 0.41 | 0.67 | 0.98 |
+| mean weight on the first token ("sink") | 0.002 | 0.33 | 0.62 | 0.94 |
+
+- Most heads fall inside the synthetic σ range of 0.5–10, but 15% are more peaked than
+  σ = 10 and a few reach 50.
+- A typical head puts a third of its attention on the first token. This is the
+  "attention sink" pattern, which my synthetic inputs did not have.
+
+**Results** (fp16; bf16 behaves the same at ≈8× larger errors; full numbers in
+`results/exp6_gpt2_activations.json`):
+
+| prediction | outcome on 720 real heads |
+|---|---|
+| **R1 (E1).** With fp32 statistics and $O$ rounded to fp16, tiled ≤ standard fp16 for ≥ 95% of heads | **Held for 100% of heads** (fp16 and bf16). Median 2.0× more accurate; up to 11.7× on the most peaked heads. Worst case over heads: standard 2.6e-3, tiled 2.4e-4. The advantage grows with logit spread (Spearman ρ = 0.72). |
+| **R2 (E2).** With fp16/bf16 statistics, $B_c=16$ ($T_c=64$) worse than $B_c=64$ ($T_c=16$) for most heads | **Held for 99.6% (fp16) and 99.3% (bf16)** of heads; median 1.34× worse. |
+| **R3 (E5).** Natural order at least as accurate as ascending before rounding, for most heads, because of the sink | **Held for 93% of heads.** Median natural/ascending error 0.63 ($B_c=16$). Ascending and descending tie again (ratio 1.000), as tile membership predicts. The gain grows with sink weight (ρ = −0.50): median 0.87 for heads with sink < 0.05, 0.54 for sink > 0.3. |
+| **R4.** After rounding $O$, all key orders within 15% of each other for ≥ 90% of heads | **Held for 99.4% of heads**; the 90th-percentile spread is 6%. |
+
+![GPT-2: logit spread of real heads, per-head error vs standard attention, and the key-order effect against attention-sink weight (exp6).](results/figures/exp6_gpt2.png)
+
+**E4 on real activations.** With fp16 statistics, ascending order is again the most
+accurate: its median error is 0.44× descending at $B_c=16$, and 0.52× with bf16. The
+summation-order effect therefore also holds for real score distributions.
+
+**What exp6 adds.**
+- The accuracy picture of §6.3–6.4 survives real attention, including heads more peaked
+  than anything in the synthetic study.
+- The natural key order of a real model sits between the sorted and random extremes. The
+  attention sink helps: the most important key is the first key, so it is tile 0's maximum
+  and is represented exactly.
+- As §6.4 already established, all of this is a pre-rounding effect. Once $O$ is rounded,
+  key order changes the error by a few percent.
+
+**Limits of exp6.**
+- **Short context.** GPT-2's context is 1024 tokens, so $T_c\le64$. The long-context swamping
+  of E2 (bf16 statistics failing beyond ≈256 tiles) cannot be tested with this model.
+- **Small sample.** One small model and five text windows. The 720 heads are not
+  independent (144 heads × 5 windows), so I report rank correlations without p-values.
+- **Order sub-problem.** The order experiment uses a non-causal slice of real attention: the
+  last 128 queries over the first 896 keys, all of which those queries can see.
+
 ### 6.5 Related work on FlashAttention numerics, and what is and is not new here
 
 I searched for prior work only *after* the experiments. Four sources bear on these
@@ -700,15 +769,15 @@ the summation-order effect and the exact-tile-maximum effect. The second is a pr
 **What would change my conclusions.**
 - Hardware counters showing the Triton kernel's DRAM traffic differs from the model by more
   than a constant factor.
-- Precision results on real attention activations, with outlier features and causal masks,
-  that contradict E1–E5. The magnitudes would certainly change. I would expect the
-  mechanisms to survive, but that is untested.
+- Results on larger or long-context models that contradict E1–E5. On GPT-2 small (exp6)
+  every prediction held, but only up to 1024 tokens.
 - A tensor-core summation order that changes the P̃ rounding picture.
 
 **Next steps, in order of value.**
 1. Nsight Compute traffic measurements of the fused kernels, to test the IO mechanism
    directly.
-2. E1–E5 repeated on activations captured from a pretrained model.
+2. The precision study on a long-context model (≥ 32K tokens), to test E2's swamping on
+   real activations, which GPT-2's 1024-token context cannot reach.
 3. A single-kernel backward in the layout of Algorithm 4 (5 GEMMs, atomic $dQ$), to measure
    the recomputation-vs-atomics trade-off.
 4. The overflow-safe per-step variant of E3, and whether Qiu and Yao's "all P̃ < 1" fix
@@ -731,9 +800,10 @@ the summation-order effect and the exact-tile-maximum effect. The second is a pr
   for bf16 sometimes with truncation. Real kernels keep accumulators in fp32 registers, so
   the fp16/bf16-accumulator configurations are deliberately *hypothetical*: they map a design
   space, they do not describe a shipped kernel.
-- **Synthetic inputs.** Gaussian $Q,K,V$ with a controlled logit scale σ. Real attention
-  heads have structured, heavy-tailed scores, outlier dimensions, and causal masks. Error
-  magnitudes on real models may differ.
+- **Mostly synthetic inputs.** exp4 uses Gaussian $Q,K,V$ with a controlled logit scale σ.
+  exp6 re-tests the main findings on real activations from one small model, GPT-2 small,
+  at up to 1024 tokens. Larger models, with outlier features, and longer contexts are
+  untested.
 - **Ordering experiment.** The sorted orders use the *true* scores. They are diagnostic
   extremes, not orders a kernel would see.
 - **Statistics.** 5 seeds per cell; I report medians with min/max, not confidence intervals.
@@ -763,7 +833,8 @@ the summation-order effect and the exact-tile-maximum effect. The second is a pr
 | 9c | E3: per-step normalisation as printed in Alg. 1 overflows in fp16 like deferred (P4) | extension | exp4 D | **Observed**; P4 half refuted |
 | 9d | E4: ascending key order is most accurate with low-precision statistics; summation-order mechanism | extension | exp4 C | **Observed**; P3 refuted; mechanism is a post-hoc explanation |
 | 9e | E5: with fp32 statistics, error depends on tile membership via exact tile maxima | extension | exp4 C/E | **Supported** by post-hoc predictions (a)–(d) on new data; σ=0.5 reversal unexplained; effect shrinks from up to 20× to 3–11% once $O$ is rounded to fp16/bf16 |
-| 10 | The same precision effects occur in production kernels / real models | — | none | **Not tested** |
+| 10 | The precision findings hold on real attention activations | extension | exp6, GPT-2 small, 720 heads | **Supported** for N ≤ 1024 (R1–R4 all held); long context and larger models not tested |
+| 11 | The precision effects occur in production kernels | — | none (Triton kernel consistent with E1 only) | **Not tested** |
 
 ## References
 

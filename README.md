@@ -23,6 +23,7 @@ derivations are in **[docs/MATH.md](docs/MATH.md)**.
 | HBM accesses Θ(N²d²/M) vs Θ(N²+Nd) (Thm. 2) | Reproduced in an *executed, counted* memory model | `flashrepro/iosim.py`, exp2 |
 | Wall-clock speed-ups from IO-awareness | Reproduced at attention level with own Triton kernels (forward **and** recomputation backward), RTX 3050: training step 2.3–2.5× faster (paper: 2.5–4.5× on RTX 3090) | `flashrepro/triton_fa.py`, exp3, exp3b, exp5 |
 | Recomputing P in the backward is faster than storing it | Reproduced (≈1.9× faster backward despite 1.75× the GEMM work) | exp5 |
+| *Extension:* finite-precision behaviour, synthetic (exp4) and on real GPT-2 activations (exp6) | Own study; see REPORT.md §6 | exp4, exp6 |
 | Authors' CUDA kernels, dropout/masking fusion, block-sparse, end-to-end model training | **Not reproduced** | — |
 
 ## Layout
@@ -31,7 +32,7 @@ derivations are in **[docs/MATH.md](docs/MATH.md)**.
 flashrepro/      implementation (reference, tiled algorithm, IO model, Triton kernel)
 tests/           pytest suite: exactness, backward, literal-vs-vectorised, IO counts (CPU);
                  Triton forward/backward accuracy (GPU) - 60 tests
-experiments/     exp1..exp5 scripts; each writes results/<name>.json and figures
+experiments/     exp1..exp6 scripts; each writes results/<name>.json and figures
 tools/           build_pdf.py (REPORT.md -> REPORT.pdf)
 results/         raw JSON results, logs, figures/
 docs/MATH.md     derivations and the error analysis behind the extension
@@ -56,6 +57,7 @@ cd experiments; ..\.venv\Scripts\python exp1_exactness.py
 Then likewise `exp2_io_complexity.py` (CPU only), `exp3_gpu_benchmark.py`,
 `exp3b_interleaved_timing.py`, `exp4_precision.py` (several hours on the RTX 3050;
 `--quick` for a smoke test) and `exp4_tables.py` (writes `results/exp4_tables.md`, the source of every number in REPORT.md §6), then
-`exp5_training_step.py` (forward + backward benchmark, ~15 min). Everything is seeded; each JSON file records the software
+`exp5_training_step.py` (forward + backward benchmark, ~15 min) and
+`exp6_gpt2_activations.py` (needs `transformers`; downloads GPT-2 small, ~550 MB, ~6 min). Everything is seeded; each JSON file records the software
 and hardware environment it was produced on. Timings will differ on other machines;
 errors and IO counts should reproduce closely.
